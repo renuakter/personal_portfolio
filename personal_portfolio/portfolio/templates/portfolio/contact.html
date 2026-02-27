@@ -1,0 +1,75 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Contact{% endblock %}
+{% block meta_description %}Get in touch with me. Send a message through the contact form or reach out via social
+media.{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="contact-header">
+    <div class="container">
+        <span class="section__tag"><i class="fas fa-envelope"></i> Contact</span>
+        <h1 class="section__title">Get In <span class="gradient-text">Touch</span></h1>
+        <p class="section__subtitle">I'd love to hear from you. Let's build something great together!</p>
+    </div>
+</section>
+
+<section class="section" id="contact-section">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Info -->
+            <div class="contact__info">
+                <div class="contact__info-card glass-card">
+                    <div class="contact__info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>Location</h3>
+                    <p>{% if profile and profile.location %}{{ profile.location }}{% else %}Your City{% endif %}</p>
+                </div>
+                <div class="contact__info-card glass-card">
+                    <div class="contact__info-icon"><i class="fas fa-envelope"></i></div>
+                    <h3>Email</h3>
+                    <p>{% if profile and profile.email %}{{ profile.email }}{% else %}email@example.com{% endif %}</p>
+                </div>
+                <div class="contact__info-card glass-card">
+                    <div class="contact__info-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h3>Phone</h3>
+                    <p>{% if profile and profile.phone %}{{ profile.phone }}{% else %}+1 (555) 123-4567{% endif %}</p>
+                </div>
+                {% if profile %}
+                <div class="contact__social">
+                    {% for link in social_links %}
+                    <a href="{{ link.url }}" target="_blank" class="contact__social-link"
+                        aria-label="{{ link.platform }}">
+                        <i class="{{ link.icon_class|default:'fas fa-link' }}"></i>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact__form-wrapper glass-card">
+                <h2 class="contact__form-title">Send a Message</h2>
+                <form method="post" action="{% url 'portfolio:contact' %}" class="contact-form" id="contact-form">
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="form-group {% if field.errors %}form-group--error{% endif %}"
+                        id="form-group-{{ field.name }}">
+                        <label class="form-label" for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                            {% if field.field.required %}<span class="form-required">*</span>{% endif %}
+                        </label>
+                        {{ field }}
+                        {% for error in field.errors %}
+                        <span class="form-error">{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn--primary btn--full" id="contact-submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

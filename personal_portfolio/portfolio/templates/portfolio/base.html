@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Personal Portfolio – Showcasing skills, projects, and experience.{% endblock %}">
+    <title>{% block title %}Portfolio{% endblock %} | Personal Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Devicons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- ═══════════ Animated Background ═══════════ -->
+    <div class="bg-orbs-container" aria-hidden="true">
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+    </div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <!-- ═══════════ Navigation ═══════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="{% url 'portfolio:home' %}" class="navbar__logo" id="nav-logo">
+                <span class="navbar__logo-icon"><i class="fas fa-code"></i></span>
+                <span class="navbar__logo-text">Portfolio</span>
+            </a>
+
+            <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation">
+                <span class="navbar__toggle-bar"></span>
+                <span class="navbar__toggle-bar"></span>
+                <span class="navbar__toggle-bar"></span>
+            </button>
+
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="{% url 'portfolio:home' %}" class="navbar__link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" id="nav-home">Home</a></li>
+                <li><a href="{% url 'portfolio:about' %}" class="navbar__link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" id="nav-about">About</a></li>
+                <li><a href="{% url 'portfolio:projects' %}" class="navbar__link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}" id="nav-projects">Projects</a></li>
+                <li><a href="{% url 'portfolio:resume' %}" class="navbar__link {% if request.resolver_match.url_name == 'resume' %}active{% endif %}" id="nav-resume">Resume</a></li>
+                <li><a href="{% url 'portfolio:contact' %}" class="navbar__link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" id="nav-contact">Contact</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'portfolio:dashboard' %}" class="navbar__link navbar__link--cta" id="nav-dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                {% else %}
+                <li><a href="{% url 'portfolio:login' %}" class="navbar__link navbar__link--cta" id="nav-login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══════════ Messages ═══════════ -->
+    {% if messages %}
+    <div class="flash-messages" id="flash-messages">
+        {% for message in messages %}
+        <div class="flash-msg flash-msg--{{ message.tags }}" id="flash-msg-{{ forloop.counter }}">
+            <span class="flash-msg__text">{{ message }}</span>
+            <button class="flash-msg__close" onclick="this.parentElement.remove()" aria-label="Close">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ═══════════ Main Content ═══════════ -->
+    <main class="main" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ═══════════ Footer ═══════════ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <a href="{% url 'portfolio:home' %}" class="footer__logo"><i class="fas fa-code"></i> Portfolio</a>
+                    <p class="footer__tagline">Building digital experiences that matter.</p>
+                </div>
+                <div class="footer__links">
+                    <h4 class="footer__heading">Quick Links</h4>
+                    <a href="{% url 'portfolio:home' %}">Home</a>
+                    <a href="{% url 'portfolio:about' %}">About</a>
+                    <a href="{% url 'portfolio:projects' %}">Projects</a>
+                    <a href="{% url 'portfolio:resume' %}">Resume</a>
+                    <a href="{% url 'portfolio:contact' %}">Contact</a>
+                </div>
+                <div class="footer__social">
+                    <h4 class="footer__heading">Connect</h4>
+                    {% if profile %}
+                    {% for link in profile.social_links.all %}
+                    <a href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.platform }}">
+                        <i class="{{ link.icon_class|default:'fas fa-link' }}"></i>
+                    </a>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 Portfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ Scripts ═══════════ -->
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+

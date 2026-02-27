@@ -1,0 +1,44 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="edit-profile-header">
+    <div class="container">
+        <a href="{% url 'portfolio:dashboard' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i>
+            Dashboard</a>
+        <h1 class="section__title" style="margin-top:1rem;">Edit <span class="gradient-text">Profile</span></h1>
+    </div>
+</section>
+
+<section class="section" id="edit-profile-section">
+    <div class="container" style="max-width: 700px;">
+        <div class="glass-card dash-form-card">
+            <form method="post" enctype="multipart/form-data" action="{% url 'portfolio:edit_profile' %}"
+                class="dash-form" id="edit-profile-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group {% if field.errors %}form-group--error{% endif %}"
+                    id="profile-group-{{ field.name }}">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                    <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <div class="dash-form__actions">
+                    <button type="submit" class="btn btn--primary" id="save-profile-btn"><i class="fas fa-save"></i>
+                        Save Changes</button>
+                    <a href="{% url 'portfolio:dashboard' %}" class="btn btn--outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

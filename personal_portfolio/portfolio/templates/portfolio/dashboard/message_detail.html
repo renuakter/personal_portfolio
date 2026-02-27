@@ -1,0 +1,55 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Message: {{ msg.subject }} – Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="message-detail-header">
+    <div class="container">
+        <a href="{% url 'portfolio:view_messages' %}" class="btn btn--outline btn--sm"><i class="fas fa-arrow-left"></i>
+            All Messages</a>
+        <h1 class="section__title" style="margin-top:1rem;">Message <span class="gradient-text">Detail</span></h1>
+    </div>
+</section>
+
+<section class="section" id="message-detail-section">
+    <div class="container" style="max-width: 700px;">
+        <div class="glass-card dash-form-card">
+            <div class="message-detail">
+                <div class="message-detail__header">
+                    <h2>{{ msg.subject }}</h2>
+                    <span class="dash-list__badge dash-list__badge--{{ msg.status }}">{{ msg.get_status_display
+                        }}</span>
+                </div>
+                <div class="message-detail__meta">
+                    <p><strong>From:</strong> {{ msg.name }}</p>
+                    <p><strong>Email:</strong> <a href="mailto:{{ msg.email }}">{{ msg.email }}</a></p>
+                    <p><strong>Date:</strong> {{ msg.created_at|date:"F d, Y H:i" }}</p>
+                    {% if msg.ip_address %}<p><strong>IP:</strong> {{ msg.ip_address }}</p>{% endif %}
+                </div>
+                <hr class="resume__divider">
+                <div class="message-detail__body">
+                    <p>{{ msg.message|linebreaksbr }}</p>
+                </div>
+                <div class="dash-form__actions">
+                    <a href="mailto:{{ msg.email }}?subject=Re: {{ msg.subject }}" class="btn btn--primary"
+                        id="reply-btn">
+                        <i class="fas fa-reply"></i> Reply via Email
+                    </a>
+                    <form method="post" action="{% url 'portfolio:delete_message' msg.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn--danger" onclick="return confirm('Delete this message?')"
+                            id="delete-msg-btn">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

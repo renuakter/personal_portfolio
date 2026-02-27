@@ -1,0 +1,61 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Projects{% endblock %}
+{% block meta_description %}Browse my portfolio of projects showcasing modern web development and creative solutions.{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="projects-header">
+    <div class="container">
+        <span class="section__tag"><i class="fas fa-folder-open"></i> My Work</span>
+        <h1 class="section__title">My <span class="gradient-text">Projects</span></h1>
+        <p class="section__subtitle">A showcase of things I've built and contributed to</p>
+    </div>
+</section>
+
+<section class="section" id="projects-section">
+    <div class="container">
+        {% if projects %}
+        <div class="projects-grid projects-grid--full" id="projects-grid">
+            {% for project in projects %}
+            <a href="{% url 'portfolio:project_detail' project.pk %}" class="project-card"
+                id="project-card-{{ project.id }}">
+                <div class="project-card__image">
+                    {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="project-card__placeholder">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    {% endif %}
+                    <div class="project-card__overlay">
+                        <span class="project-card__view">View Details <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="project-card__body">
+                    <div class="project-card__top">
+                        <span class="project-card__status project-card__status--{{ project.status }}">{{ project.get_status_display }}</span>
+                        {% if project.is_featured %}<span class="project-card__badge"><i class="fas fa-star"></i>
+                            Featured</span>{% endif %}
+                    </div>
+                    <h3 class="project-card__title">{{ project.title }}</h3>
+                    <p class="project-card__desc">{{ project.short_description|default:project.description|truncatewords:25 }}</p>
+                    <div class="project-card__tags">
+                        {% for tech in project.get_technologies_list %}
+                        <span class="tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-folder-open empty-state__icon"></i>
+            <h3>No projects yet</h3>
+            <p>Projects will appear here once added from the dashboard.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

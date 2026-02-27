@@ -1,0 +1,354 @@
+/* ═══════════════════════════════════════════════
+   Dashboard-specific styles
+   ═══════════════════════════════════════════════ */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.dashboard-header__actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+/* ── Stat Cards ── */
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+}
+
+.dash-stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.dash-stat:hover {
+    transform: translateY(-3px);
+    border-color: rgba(108, 99, 255, 0.3);
+}
+
+.dash-stat__icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--accent, #6c63ff);
+}
+
+.dash-stat__number {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.dash-stat__label {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+/* ── Grid ── */
+.dash-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.5rem;
+}
+
+.dash-section {
+    padding: 1.5rem;
+}
+
+.dash-section--full {
+    grid-column: 1 / -1;
+}
+
+.dash-section__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-section__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dash-section__title i {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Profile Card ── */
+.dash-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dash-profile__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-primary);
+}
+
+.dash-profile__avatar--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(108, 99, 255, 0.1);
+    color: var(--text-muted);
+    font-size: 1.8rem;
+}
+
+.dash-profile__info h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.dash-profile__info p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.dash-profile__info small {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+/* ── List Items ── */
+.dash-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dash-list__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.dash-list__item:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: var(--glass-border);
+}
+
+.dash-list__item--link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.dash-list__info {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.dash-list__info>i {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.dash-list__info>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.dash-list__primary {
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dash-list__secondary {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.dash-list__badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50px;
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+}
+
+.dash-list__badge--new {
+    background: rgba(0, 230, 118, 0.12);
+    color: var(--success);
+}
+
+.dash-list__badge--read {
+    background: rgba(64, 196, 255, 0.12);
+    color: var(--info);
+}
+
+.dash-list__badge--replied {
+    background: rgba(108, 99, 255, 0.12);
+    color: var(--accent-primary);
+}
+
+.dash-list__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+/* ── Action Buttons ── */
+.dash-btn {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.dash-btn--edit {
+    background: rgba(64, 196, 255, 0.12);
+    color: var(--info);
+}
+
+.dash-btn--edit:hover {
+    background: rgba(64, 196, 255, 0.25);
+}
+
+.dash-btn--delete {
+    background: rgba(255, 82, 82, 0.12);
+    color: var(--danger);
+}
+
+.dash-btn--delete:hover {
+    background: rgba(255, 82, 82, 0.25);
+}
+
+.dash-delete-form {
+    display: inline;
+}
+
+.dash-new {
+    color: var(--success) !important;
+}
+
+.dash-empty {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* ── Form Card ── */
+.dash-form-card {
+    padding: 2rem;
+}
+
+.dash-form__actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.dash-title-form {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.dash-title-form__input {
+    min-width: 0;
+    width: 100%;
+}
+
+.dash-title-form .btn {
+    width: fit-content;
+}
+
+@media (max-width: 768px) {
+    .dash-title-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Message Detail ── */
+.message-detail__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.message-detail__header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.message-detail__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.message-detail__body {
+    padding: 1rem 0;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

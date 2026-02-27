@@ -1,0 +1,237 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+{% block meta_description %}Welcome to my personal portfolio. I build modern web applications and digital experiences.{% endblock %}
+
+{% block content %}
+<!-- ═══════════ Hero ═══════════ -->
+<section class="hero" id="hero-section">
+    <div class="container hero__inner">
+        <div class="hero__content" id="hero-content">
+            <div class="hero__greeting">
+                <span class="hero__wave">👋</span>
+                <span class="hero__hello">Hello, I'm</span>
+            </div>
+            <h1 class="hero__name" id="hero-name">
+                {% if profile %}{{ profile.full_name }}{% else %}Your Name{% endif %}
+            </h1>
+            <p class="hero__title" id="hero-title">
+                <span class="hero__title-prefix">I'm a&nbsp;</span>
+                <span class="hero__title-typed" id="typed-text"></span>
+                <span class="hero__cursor" aria-hidden="true">|</span>
+            </p>
+            <p class="hero__bio">
+                {% if profile and profile.bio %}
+                {{ profile.bio|truncatewords:30 }}
+                {% else %}
+                Passionate developer crafting beautiful, functional web experiences.
+                {% endif %}
+            </p>
+            <div class="hero__actions">
+                <a href="{% url 'portfolio:projects' %}" class="btn btn--primary" id="hero-btn-projects">
+                    <i class="fas fa-rocket"></i> View Projects
+                </a>
+                <a href="{% url 'portfolio:contact' %}" class="btn btn--outline" id="hero-btn-contact">
+                    <i class="fas fa-paper-plane"></i> Get In Touch
+                </a>
+            </div>
+            <div class="hero__social">
+                {% if profile %}
+                {% for link in social_links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener" class="hero__social-link"
+                    aria-label="{{ link.platform }}">
+                    <i class="{{ link.icon_class|default:'fas fa-link' }}"></i>
+                </a>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero__visual" id="hero-visual">
+            <div class="hero__avatar-wrapper">
+                {% if profile and profile.profile_image %}
+                <img src="{{ profile.profile_image.url }}" alt="{{ profile.full_name }}" class="hero__avatar">
+                {% else %}
+                <div class="hero__avatar hero__avatar--placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                {% endif %}
+                <div class="hero__avatar-ring" aria-hidden="true"></div>
+                <div class="hero__avatar-ring hero__avatar-ring--2" aria-hidden="true"></div>
+            </div>
+        </div>
+    </div>
+    <div class="hero__scroll-indicator" id="scroll-indicator">
+        <span>Scroll Down</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</section>
+
+<!-- ═══════════ Featured Skills ═══════════ -->
+{% if skills %}
+<section class="section" id="skills-section">
+    <div class="container">
+        <div class="section__header">
+            <span class="section__tag"><i class="fas fa-star"></i> Skills</span>
+            <h2 class="section__title">My <span class="gradient-text">Tech Stack</span></h2>
+            <p class="section__subtitle">Technologies and tools I work with</p>
+        </div>
+        <div class="skills-grid" id="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card" id="skill-card-{{ skill.id }}" style="--delay: {{ forloop.counter0 }}">
+                <div class="skill-card__icon">
+                    <i class="{{ skill.icon_class|default:'fas fa-code' }}"></i>
+                </div>
+                <h3 class="skill-card__name">{{ skill.name }}</h3>
+                <div class="skill-card__bar">
+                    <div class="skill-card__fill" style="--width: {{ skill.proficiency }}%"></div>
+                </div>
+                <span class="skill-card__level">{{ skill.get_level_display }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ═══════════ Featured Projects ═══════════ -->
+{% if featured_projects %}
+<section class="section section--alt" id="featured-projects-section">
+    <div class="container">
+        <div class="section__header">
+            <span class="section__tag"><i class="fas fa-fire"></i> Featured</span>
+            <h2 class="section__title">Featured <span class="gradient-text">Projects</span></h2>
+            <p class="section__subtitle">Some of my best work</p>
+        </div>
+        <div class="projects-grid" id="featured-grid">
+            {% for project in featured_projects %}
+            <a href="{% url 'portfolio:project_detail' project.pk %}" class="project-card project-card--featured"
+                id="project-card-{{ project.id }}">
+                <div class="project-card__image">
+                    {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="project-card__placeholder">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    {% endif %}
+                    <div class="project-card__overlay">
+                        <span class="project-card__view">View Project <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+                <div class="project-card__body">
+                    <span class="project-card__status project-card__status--{{ project.status }}">{{ project.get_status_display }}</span>
+                    <h3 class="project-card__title">{{ project.title }}</h3>
+                    <p class="project-card__desc">{{ project.short_description|default:project.description|truncatewords:20 }}</p>
+                    <div class="project-card__tags">
+                        {% for tech in project.get_technologies_list %}
+                        <span class="tag">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        <div class="section__action">
+            <a href="{% url 'portfolio:projects' %}" class="btn btn--outline" id="btn-all-projects">
+                View All Projects <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ═══════════ Quick Stats ═══════════ -->
+<section class="section" id="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card__icon"><i class="fas fa-project-diagram"></i></div>
+                <span class="stat-card__number" data-count="{{ projects|length }}">0</span>
+                <span class="stat-card__label">Projects</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon"><i class="fas fa-laptop-code"></i></div>
+                <span class="stat-card__number" data-count="{{ skills|length }}">0</span>
+                <span class="stat-card__label">Skills</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon"><i class="fas fa-briefcase"></i></div>
+                <span class="stat-card__number" data-count="{{ experiences|length }}">0</span>
+                <span class="stat-card__label">Experiences</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__icon"><i class="fas fa-certificate"></i></div>
+                <span class="stat-card__number" data-count="{{ certificates|length }}">0</span>
+                <span class="stat-card__label">Certificates</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="section cta-section" id="cta-section">
+    <div class="container">
+        <div class="cta-card">
+            <h2 class="cta-card__title">Interested in working together?</h2>
+            <p class="cta-card__text">I'm always open to new opportunities and collaborations.</p>
+            <a href="{% url 'portfolio:contact' %}" class="btn btn--primary btn--lg" id="cta-btn">
+                <i class="fas fa-envelope"></i> Let's Talk
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Typing animation
+    const titles = [
+        {% for title in hero_titles %}
+        '{{ title|escapejs }}'{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+    let titleIndex = 0, charIndex = 0, isDeleting = false;
+    const typedEl = document.getElementById('typed-text');
+
+    function typeEffect() {
+        const current = titles[titleIndex];
+        if (isDeleting) {
+            typedEl.textContent = current.substring(0, charIndex--);
+        } else {
+            typedEl.textContent = current.substring(0, charIndex++);
+        }
+        let delay = isDeleting ? 50 : 100;
+        if (!isDeleting && charIndex === current.length + 1) {
+            delay = 2000;
+            isDeleting = true;
+        } else if (isDeleting && charIndex < 0) {
+            isDeleting = false;
+            titleIndex = (titleIndex + 1) % titles.length;
+            delay = 500;
+        }
+        setTimeout(typeEffect, delay);
+    }
+    typeEffect();
+
+    // Counter animation
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-count'));
+                let count = 0;
+                const increment = Math.max(1, Math.floor(target / 40));
+                const timer = setInterval(() => {
+                    count += increment;
+                    if (count >= target) { count = target; clearInterval(timer); }
+                    el.textContent = count;
+                }, 40);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+</script>
+{% endblock %}

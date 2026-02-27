@@ -1,0 +1,159 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Resume / CV{% endblock %}
+{% block meta_description %}View my professional curriculum vitae including work experience, education, skills, and
+certifications.{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="resume-header">
+    <div class="container">
+        <span class="section__tag"><i class="fas fa-file-alt"></i> Resume</span>
+        <h1 class="section__title">Curriculum <span class="gradient-text">Vitae</span></h1>
+        {% if profile and profile.resume_file %}
+        <a href="{{ profile.resume_file.url }}" download class="btn btn--primary" id="resume-download-btn">
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="section" id="resume-section">
+    <div class="container">
+        <div class="resume" id="resume-document">
+            <!-- ── Header ── -->
+            <div class="resume__header glass-card">
+                <div class="resume__header-left">
+                    {% if profile and profile.profile_image %}
+                    <img src="{{ profile.profile_image.url }}" alt="{{ profile.full_name }}" class="resume__avatar">
+                    {% endif %}
+                    <div>
+                        <h2 class="resume__name">{% if profile and profile.full_name %}{{ profile.full_name }}{% else %}Your Name{% endif %}</h2>
+                        <p class="resume__job-title">{% if profile and profile.professional_title %}{{ profile.professional_title }}{% else %}Full-Stack Developer{% endif %}</p>
+                    </div>
+                </div>
+                <div class="resume__header-right">
+                    <div class="resume__contact"><i class="fas fa-envelope"></i> {% if profile and profile.email %}{{ profile.email }}{% else %}email@example.com{% endif %}</div>
+                    <div class="resume__contact"><i class="fas fa-phone"></i> {% if profile and profile.phone %}{{ profile.phone }}{% else %}+1 (555) 123-4567{% endif %}</div>
+                    <div class="resume__contact"><i class="fas fa-map-marker-alt"></i> {% if profile and profile.location %}{{ profile.location }}{% else %}Your City{% endif %}</div>
+                    {% if profile.website %}<div class="resume__contact"><i class="fas fa-globe"></i> <a
+                            href="{{ profile.website }}">{{ profile.website }}</a></div>{% endif %}
+                    {% if profile.github %}<div class="resume__contact"><i class="fab fa-github"></i> <a
+                            href="{{ profile.github }}">GitHub</a></div>{% endif %}
+                    {% if profile.linkedin %}<div class="resume__contact"><i class="fab fa-linkedin"></i> <a
+                            href="{{ profile.linkedin }}">LinkedIn</a></div>{% endif %}
+                </div>
+            </div>
+
+            <!-- ── Summary ── -->
+            {% if profile and profile.bio %}
+            <div class="resume__section glass-card">
+                <h3 class="resume__section-title"><i class="fas fa-user"></i> Professional Summary</h3>
+                <p class="resume__text">{{ profile.bio|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+
+            <!-- ── Experience ── -->
+            {% if experiences %}
+            <div class="resume__section glass-card">
+                <h3 class="resume__section-title"><i class="fas fa-briefcase"></i> Work Experience</h3>
+                {% for exp in experiences %}
+                <div class="resume__entry">
+                    <div class="resume__entry-header">
+                        <div>
+                            <h4 class="resume__entry-title">{{ exp.job_title }}</h4>
+                            <span class="resume__entry-sub">{{ exp.company }}{% if exp.location %} &middot; {{ exp.location }}{% endif %}</span>
+                        </div>
+                        <span class="resume__entry-date">
+                            {{ exp.start_date|date:"M Y" }} – {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}
+                        </span>
+                    </div>
+                    <p class="resume__entry-desc">{{ exp.description|linebreaksbr }}</p>
+                    {% if exp.technologies %}
+                    <div class="resume__entry-tags">
+                        {% for tech in exp.get_technologies_list %}
+                        <span class="tag tag--sm">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% if not forloop.last %}
+                <hr class="resume__divider">{% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- ── Education ── -->
+            {% if educations %}
+            <div class="resume__section glass-card">
+                <h3 class="resume__section-title"><i class="fas fa-graduation-cap"></i> Education</h3>
+                {% for edu in educations %}
+                <div class="resume__entry">
+                    <div class="resume__entry-header">
+                        <div>
+                            <h4 class="resume__entry-title">{{ edu.degree }} in {{ edu.field_of_study }}</h4>
+                            <span class="resume__entry-sub">{{ edu.institution }}{% if edu.location %} &middot; {{ edu.location }}{% endif %}</span>
+                        </div>
+                        <span class="resume__entry-date">
+                            {{ edu.start_date|date:"M Y" }} – {% if edu.is_current %}Present{% else %}{{ edu.end_date|date:"M Y" }}{% endif %}
+                        </span>
+                    </div>
+                    {% if edu.gpa %}<p class="resume__entry-gpa"><strong>GPA:</strong> {{ edu.gpa }}</p>{% endif %}
+                    {% if edu.description %}<p class="resume__entry-desc">{{ edu.description|linebreaksbr }}</p>{% endif %}
+                </div>
+                {% if not forloop.last %}
+                <hr class="resume__divider">{% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- ── Skills ── -->
+            {% if skills %}
+            <div class="resume__section glass-card">
+                <h3 class="resume__section-title"><i class="fas fa-cogs"></i> Technical Skills</h3>
+                <div class="resume__skills-grid">
+                    {% for skill in skills %}
+                    <div class="resume__skill-item">
+                        <span class="resume__skill-name">{{ skill.name }}</span>
+                        <div class="resume__skill-bar">
+                            <div class="resume__skill-fill" style="width: {{ skill.proficiency }}%"></div>
+                        </div>
+                        <span class="resume__skill-percent">{{ skill.proficiency }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ── Certifications ── -->
+            {% if certificates %}
+            <div class="resume__section glass-card">
+                <h3 class="resume__section-title"><i class="fas fa-award"></i> Certifications</h3>
+                {% for cert in certificates %}
+                <div class="resume__entry">
+                    <div class="resume__entry-header">
+                        <div>
+                            <h4 class="resume__entry-title">{{ cert.title }}</h4>
+                            <span class="resume__entry-sub">{{ cert.issuing_organization }}</span>
+                        </div>
+                        <span class="resume__entry-date">{{ cert.issue_date|date:"M Y" }}</span>
+                    </div>
+                    {% if cert.credential_id %}<p class="resume__entry-desc">Credential ID: {{ cert.credential_id }}</p>
+                    {% endif %}
+                </div>
+                {% if not forloop.last %}
+                <hr class="resume__divider">{% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Print button -->
+        <div class="section__action" style="margin-top: 2rem;">
+            <button onclick="window.print()" class="btn btn--outline" id="resume-print-btn">
+                <i class="fas fa-print"></i> Print Resume
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

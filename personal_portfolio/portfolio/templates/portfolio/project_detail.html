@@ -1,0 +1,66 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }}{% endblock %}
+{% block meta_description %}{{ project.short_description|default:project.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<section class="section page-header" id="project-detail-header">
+    <div class="container">
+        <a href="{% url 'portfolio:projects' %}" class="btn btn--outline btn--sm" id="back-to-projects">
+            <i class="fas fa-arrow-left"></i> All Projects
+        </a>
+    </div>
+</section>
+
+<section class="section" id="project-detail">
+    <div class="container">
+        <div class="project-detail glass-card">
+            <div class="project-detail__image">
+                {% if project.thumbnail %}
+                <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}">
+                {% else %}
+                <div class="project-card__placeholder project-card__placeholder--lg">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                {% endif %}
+            </div>
+            <div class="project-detail__body">
+                <div class="project-detail__top">
+                    <span class="project-card__status project-card__status--{{ project.status }}">{{ project.get_status_display }}</span>
+                    {% if project.is_featured %}<span class="project-card__badge"><i class="fas fa-star"></i>
+                        Featured</span>{% endif %}
+                </div>
+                <h1 class="project-detail__title">{{ project.title }}</h1>
+                {% if project.start_date %}
+                <p class="project-detail__date">
+                    <i class="fas fa-calendar"></i>
+                    {{ project.start_date|date:"M Y" }}{% if project.end_date %} - {{ project.end_date|date:"M Y" }}{% endif %}
+                </p>
+                {% endif %}
+                <div class="project-detail__desc">
+                    {{ project.description|linebreaksbr }}
+                </div>
+                <div class="project-detail__tags">
+                    {% for tech in project.get_technologies_list %}
+                    <span class="tag tag--lg">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                <div class="project-detail__actions">
+                    {% if project.project_url %}
+                    <a href="{{ project.project_url }}" target="_blank" class="btn btn--primary" id="project-live-link">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                    {% endif %}
+                    {% if project.github_url %}
+                    <a href="{{ project.github_url }}" target="_blank" class="btn btn--outline"
+                        id="project-github-link">
+                        <i class="fab fa-github"></i> Source Code
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

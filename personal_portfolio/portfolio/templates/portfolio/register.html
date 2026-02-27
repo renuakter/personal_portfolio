@@ -1,0 +1,47 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="section auth-section" id="register-section">
+    <div class="container">
+        <div class="auth-card glass-card">
+            <div class="auth-card__header">
+                <div class="auth-card__icon"><i class="fas fa-user-plus"></i></div>
+                <h1 class="auth-card__title">Create Account</h1>
+                <p class="auth-card__subtitle">Start building your portfolio today</p>
+            </div>
+            <form method="post" action="{% url 'portfolio:register' %}" class="auth-form" id="register-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}
+                    <div class="form-error-banner"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% for field in form %}
+                <div class="form-group {% if field.errors %}form-group--error{% endif %}"
+                    id="register-group-{{ field.name }}">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                    <small class="form-help">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                    <span class="form-error">{{ error }}</span>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn--primary btn--full" id="register-submit-btn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+            <div class="auth-card__footer">
+                <p>Already have an account? <a href="{% url 'portfolio:login' %}" id="go-to-login">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
